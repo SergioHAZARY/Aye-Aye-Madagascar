@@ -15,6 +15,7 @@ import {
   taillesDuProduit,
 } from '../../data/catalogue';
 import { autresPhotosDuProduit, idPhoto } from '../../data/galerie.mjs';
+import { DonneesStructurees, donneesProduit, metaPage } from '@/app/lib/seo';
 
 // Export statique : une page HTML par produit.
 export function generateStaticParams() {
@@ -24,10 +25,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const produit = produitParSlug(slug);
-  return {
+  return metaPage('/produit/' + slug + '/', {
     title: produit.nom + ' — Aye-Aye Madagascar',
     description: produit.description,
-  };
+    image: produit.image,
+  });
 }
 
 // Photos de la fiche : celles du produit (versions reduites du catalogue),
@@ -72,6 +74,7 @@ export default async function PageProduit({ params }) {
   return (
     <>
       <Header actif="modeles" />
+      <DonneesStructurees donnees={donneesProduit(produit, categorie)} />
 
       <section className="aye-fiche" id="fiche">
         <div className="container">

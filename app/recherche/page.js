@@ -1,10 +1,11 @@
 import Header from '../components/Header';
 import Recherche from '../components/Recherche';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/recherche/', { index: false,
   title: 'Recherche — Aye-Aye Madagascar',
   description: 'Rechercher un produit dans la boutique Aye-Aye Madagascar.',
-};
+});
 
 export default function PageRecherche() {
   return (

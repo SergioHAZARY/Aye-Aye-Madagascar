@@ -1,10 +1,11 @@
 import Favoris from '../components/Favoris';
 import Header from '../components/Header';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/favoris/', { index: false,
   title: 'Mes favoris — Aye-Aye Madagascar',
   description: 'Les produits Aye-Aye Madagascar que vous avez mis de côté.',
-};
+});
 
 export default function PageFavoris() {
   return (

@@ -6,10 +6,14 @@ import SectionHistoire from './components/SectionHistoire';
 import SectionUnivers from './components/SectionUnivers';
 import { CONTACT } from './components/Footer';
 import { dimensionsImage, photoReduite, srcsetPhoto } from './data/catalogue';
+import { DonneesStructurees, donneesMarque, metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/', {
   title: 'Aye-Aye Madagascar',
-};
+  description:
+    'Portez votre culture avec fierté ! Des vêtements 100 % coton qui racontent Madagascar : '
+    + 'tee-shirts, manches longues et débardeurs pour homme, femme et enfant.',
+});
 
 // Diapositives de la banniere (scripts/photos-cadrees.mjs) : chacune en trois
 // formats. `position` : centre du personnage dans l'image panoramique, repris
@@ -88,6 +92,7 @@ export default function PageAccueil() {
   return (
     <>
       <Header actif="accueil" surBanniere />
+      <DonneesStructurees donnees={donneesMarque(CONTACT)} />
 
       {/* ***** Bannière ***** : une seule, pleine largeur (les tuiles
           Homme / Femme / Enfant ont ete retirees a la demande de
@@ -105,7 +110,7 @@ export default function PageAccueil() {
                       {/* texte de la banniere fourni par la marque (le slogan du pied
                           de page, MARQUE.slogan, reste « Porter … ») ; espaces
                           insecables avant « ! » et « : » */}
-                      <h4>Portez votre culture avec fierté{' '}!</h4>
+                      <h1>Portez votre culture avec fierté{' '}!</h1>
                       <span>
                         Des vêtements 100{' '}% coton qui racontent Madagascar{' '}: sa
                         nature, ses symboles, son âme.

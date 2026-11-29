@@ -1,13 +1,14 @@
 import FormulaireContact from '../components/FormulaireContact';
 import Header from '../components/Header';
 import { CONTACT } from '../components/Footer';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/contact/', {
   title: 'Contact — Aye-Aye Madagascar',
   description:
     'Contactez Aye-Aye Madagascar : téléphone 034 40 061 26, WhatsApp +261 32 53 486 85, '
     + 'e-mail. Commandes 7j/7, Antananarivo.',
-};
+});
 
 // Coordonnees, dans l'ordre fourni par la marque. Sans `lien` : texte simple.
 const MOYENS = [
@@ -28,7 +29,7 @@ export default function PageContact() {
           <div className="row">
             <div className="col-lg-12">
               <div className="inner-content">
-                <h2>Contact</h2>
+                <h1>Contact</h1>
                 <span>Nous vous répondons avec plaisir.</span>
               </div>
             </div>

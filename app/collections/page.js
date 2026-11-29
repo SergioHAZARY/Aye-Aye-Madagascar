@@ -3,13 +3,14 @@ import BandeauDiapos from '../components/BandeauDiapos';
 import Header from '../components/Header';
 import { COLLECTIONS, imageCarte } from '../data/catalogue';
 import { memePhoto, photosDeLaCollection } from '../data/galerie.mjs';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/collections/', {
   title: 'Nos collections — Aye-Aye Madagascar',
   description:
     'Antsatsaka, Aye Aye Madagascar, Lemurs of Madagascar, Tarondro, Lakana… '
     + 'Chaque collection se distingue par son dessin au dos.',
-};
+});
 
 // Bandeau : une photo par collection, jamais celle de sa carte (ni celle
 // d'une autre carte, ni deux fois la meme) : aucune image n'est repetee.
@@ -41,7 +42,7 @@ export default function PageCollections() {
           <div className="row">
             <div className="col-lg-12">
               <div className="inner-content">
-                <h2>Nos collections</h2>
+                <h1>Nos collections</h1>
                 <span>
                   Chaque collection se distingue par son dessin au dos, disponible sur tous nos
                   modèles.

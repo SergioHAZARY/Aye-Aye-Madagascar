@@ -2,11 +2,12 @@ import { chemin } from '@/app/lib/chemin';
 import FicheProduit from '../components/FicheProduit';
 import Header from '../components/Header';
 import { CATEGORIES, produitsParCategorie } from '../data/catalogue';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/produits/', {
   title: 'Tous nos produits — Aye-Aye Madagascar',
   description: 'L’ensemble des produits Aye-Aye Madagascar, par catégorie.',
-};
+});
 
 export default function PageProduits() {
   return (
@@ -18,7 +19,7 @@ export default function PageProduits() {
           <div className="row">
             <div className="col-lg-12">
               <div className="inner-content">
-                <h2>Tous nos produits</h2>
+                <h1>Tous nos produits</h1>
                 <span>Coton 100 %, imprimés à Madagascar.</span>
               </div>
             </div>

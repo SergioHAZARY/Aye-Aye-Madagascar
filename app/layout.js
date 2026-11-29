@@ -27,9 +27,13 @@ export default function RootLayout({ children }) {
             ouvrir la connexion tot evite d'attendre la feuille du template. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* L'@import du template (meme adresse, sans display=swap) n'est vu
+            qu'une fois sa feuille arrivee, et bloque l'affichage jusque-la :
+            le precharger ici le demande en parallele, sans attendre. */}
         <link
-          href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          as="style"
+          href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900"
         />
 
         {/* Feuilles de style du template, servies telles quelles depuis
@@ -37,6 +41,15 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" type="text/css" href={chemin('/assets/css/bootstrap.min.css')} />
         <link rel="stylesheet" type="text/css" href={chemin('/assets/css/font-awesome.css')} />
         <link rel="stylesheet" href={chemin('/assets/css/templatemo-hexashop.css')} />
+
+        {/* Apres la feuille du template : a regles @font-face identiques, la
+            derniere l'emporte, et c'est celle-ci (display=swap) qu'on veut :
+            le texte s'affiche tout de suite, Poppins le remplace a son arrivee,
+            au lieu de rester invisible jusqu'a 3 s sur connexion lente. */}
+        <link
+          href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap"
+          rel="stylesheet"
+        />
 
         {/* Feuille du projet, chargee en dernier : les ajouts vont ici,
             les feuilles du template restent inchangees. */}

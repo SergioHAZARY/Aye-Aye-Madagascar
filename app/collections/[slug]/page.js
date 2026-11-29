@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import PageGalerie from '../../components/PageGalerie';
 import { COLLECTIONS } from '../../data/catalogue';
 import { photosDeLaCollection } from '../../data/galerie.mjs';
+import { metaPage } from '@/app/lib/seo';
 
 export function generateStaticParams() {
   return COLLECTIONS.map((c) => ({ slug: c.slug }));
@@ -14,7 +15,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const collection = COLLECTIONS.find((c) => c.slug === slug);
-  return collection ? { title: 'Collection ' + collection.nom + ' — Aye-Aye Madagascar', description: collection.texte } : {};
+  return collection ? metaPage('/collections/' + slug + '/', {
+    title: 'Collection ' + collection.nom + ' — Aye-Aye Madagascar', description: collection.texte,
+    image: collection.image,
+  }) : {};
 }
 
 export default async function PageCollection({ params }) {

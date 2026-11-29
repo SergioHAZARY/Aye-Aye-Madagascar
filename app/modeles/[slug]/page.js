@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import PageGalerie from '../../components/PageGalerie';
 import { MODELES } from '../../data/catalogue';
 import { photosDuModele } from '../../data/galerie.mjs';
+import { metaPage } from '@/app/lib/seo';
 
 export function generateStaticParams() {
   return MODELES.map((m) => ({ slug: m.slug }));
@@ -14,7 +15,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const modele = MODELES.find((m) => m.slug === slug);
-  return modele ? { title: modele.nom + ' — Aye-Aye Madagascar', description: modele.texte } : {};
+  return modele ? metaPage('/modeles/' + slug + '/', {
+    title: modele.nom + ' — Aye-Aye Madagascar', description: modele.texte, image: modele.image,
+  }) : {};
 }
 
 export default async function PageModele({ params }) {

@@ -10,7 +10,7 @@
 import sharp from 'sharp';
 import fs from 'node:fs';
 
-const SOURCE = 'public/assets/images/LOGO AYE AYE MADAGASCAR.png';
+const SOURCE = 'photos-originales/sources/LOGO AYE AYE MADAGASCAR.png';
 const HAUTEUR = 330; // 3x la plus grande taille d'affichage (~110 px)
 
 const source = fs.readFileSync(SOURCE); // lu en memoire : evite le verrou Windows

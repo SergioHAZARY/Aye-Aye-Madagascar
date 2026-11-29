@@ -3,11 +3,12 @@ import CompteConnecte from '../components/CompteConnecte';
 import CompteurPanier from '../components/CompteurPanier';
 import Header from '../components/Header';
 import { CONTACT } from '../components/Footer';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/compte/', { index: false,
   title: 'Mon compte — Aye-Aye Madagascar',
   description: 'Votre panier, vos favoris et le suivi de vos commandes Aye-Aye Madagascar.',
-};
+});
 
 // Page ouverte par l'icone « compte » de l'en-tete. C'est aussi l'acces au
 // panier et aux favoris : le pied de page n'a plus de colonne « Mon espace ».

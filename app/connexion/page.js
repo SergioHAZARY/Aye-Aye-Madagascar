@@ -1,11 +1,12 @@
 import { chemin } from '@/app/lib/chemin';
 import FormulaireConnexion from '../components/FormulaireConnexion';
 import Header from '../components/Header';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/connexion/', { index: false,
   title: 'Connexion — Aye-Aye Madagascar',
   description: 'Connectez-vous à votre espace Aye-Aye Madagascar.',
-};
+});
 
 // Page ouverte par l'icone « compte » de l'en-tete : logo, titre et formulaire,
 // sur le modele des formulaires du template.

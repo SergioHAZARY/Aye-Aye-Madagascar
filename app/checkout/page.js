@@ -1,10 +1,11 @@
 import Header from '../components/Header';
 import PanierDetail from '../components/PanierDetail';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/checkout/', { index: false,
   title: 'Mon panier — Aye-Aye Madagascar',
   description: 'Récapitulatif de votre commande Aye-Aye Madagascar.',
-};
+});
 
 export default function PageCheckout() {
   return (

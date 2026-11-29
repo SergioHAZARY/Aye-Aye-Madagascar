@@ -2,13 +2,14 @@ import { chemin } from '@/app/lib/chemin';
 import BandeauDiapos from '../components/BandeauDiapos';
 import Header from '../components/Header';
 import { CONTACT, MARQUE } from '../components/Footer';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/about/', {
   title: 'À propos — Aye-Aye Madagascar',
   description:
     'Aye-Aye Madagascar : notre identité, notre fierté. Qualité premium, '
     + 'tissu 100 % coton, identité malagasy.',
-};
+});
 
 // Textes fournis par la marque (structure du site, rubrique « À propos »).
 const PILIERS = [
@@ -48,7 +49,7 @@ export default function PageAPropos() {
           <div className="row">
             <div className="col-lg-12">
               <div className="inner-content">
-                <h2>À propos</h2>
+                <h1>À propos</h1>
                 <span>Notre identité, notre fierté</span>
               </div>
             </div>

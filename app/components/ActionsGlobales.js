@@ -115,6 +115,7 @@ export default function ActionsGlobales() {
       try {
         favoris = JSON.parse(window.localStorage.getItem('aye-aye-favoris') || '[]');
       } catch { /* stockage indisponible */ }
+      if (!Array.isArray(favoris)) favoris = []; // valeur abimee : pas de plantage
       document.querySelectorAll('[data-favori]').forEach((el) => {
         el.classList.toggle('est-favori', favoris.includes(el.dataset.favori));
       });

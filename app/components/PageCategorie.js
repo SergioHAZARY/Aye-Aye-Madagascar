@@ -20,7 +20,7 @@ export default function PageCategorie({ slug }) {
           <div className="row">
             <div className="col-lg-12">
               <div className="inner-content">
-                <h2>{categorie.nom}</h2>
+                <h1>{categorie.nom}</h1>
                 <span>{categorie.accroche}</span>
               </div>
             </div>

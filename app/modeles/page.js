@@ -4,11 +4,12 @@ import Header from '../components/Header';
 import SilhouetteModele from '../components/SilhouetteModele';
 import { CATEGORIES, MODELES, TAILLES_PAR_CATEGORIE, imageCarte } from '../data/catalogue';
 import { memePhoto, photosDuModele } from '../data/galerie.mjs';
+import { metaPage } from '@/app/lib/seo';
 
-export const metadata = {
+export const metadata = metaPage('/modeles/', {
   title: 'Nos modèles — Aye-Aye Madagascar',
   description: 'Tee-shirt, manches longues, débardeur : trois coupes, disponibles pour hommes, femmes et enfants.',
-};
+});
 
 // Les publics proposes pour chaque coupe : les pages categorie.
 const PUBLICS = CATEGORIES;
@@ -37,7 +38,7 @@ export default function PageModeles() {
           <div className="row">
             <div className="col-lg-12">
               <div className="inner-content">
-                <h2>Nos modèles</h2>
+                <h1>Nos modèles</h1>
                 <span>Trois coupes, disponibles pour hommes, femmes et enfants.</span>
               </div>
             </div>

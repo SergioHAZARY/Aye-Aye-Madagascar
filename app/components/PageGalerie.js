@@ -37,7 +37,7 @@ export default function PageGalerie({ actif, diapos, titre, texte, page, photos:
           <div className="row">
             <div className="col-lg-12">
               <div className="inner-content">
-                <h2>{titre}</h2>
+                <h1>{titre}</h1>
                 <span>{texte}</span>
               </div>
             </div>

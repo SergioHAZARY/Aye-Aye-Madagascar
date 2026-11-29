@@ -7,6 +7,24 @@
    Poppins deja chargee : aucune nouvelle police, aucune nouvelle couleur.
    --------------------------------------------------------------------------- */
 
+/* --- Titres de page en <h1> -------------------------------------------------
+   Pour le referencement, le titre de chaque bandeau est un <h1> (le template
+   y mettait un <h2>, ou un <h4> sur la banniere d'accueil). Memes styles que
+   les regles du template qu'ils remplacent : rien ne change a l'ecran. */
+.main-banner .left-content .inner-content h1 {
+  color: #fff;
+  margin-top: -10px;
+  font-size: 52px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.page-heading .inner-content h1 {
+  font-size: 52px;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
 /* --- Images ---------------------------------------------------------------
    Les <img> portent leurs dimensions intrinseques (width/height) : le
    navigateur reserve la place exacte avant chargement, donc aucune image
@@ -510,6 +528,7 @@ footer .aye-logo img[width][height] {
     width: 690px;
   }  /* le texte passe sur la chemise blanche de la 1re image : ombre douce */
   .main-banner .left-content .thumb .inner-content h4,
+  .main-banner .left-content .thumb .inner-content h1,
   .main-banner .left-content .thumb .inner-content span {
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
   }
@@ -2720,7 +2739,8 @@ a.aye-moyen:hover .aye-moyen-valeur {
      sous ~450 px de large, le mot « MADAGASCAR » mesure plus que l'ecran et
      serait coupe aux deux bords. On prend alors la plus grande taille qui
      entre — jamais plus que les 52 px du template. */
-  .main-banner .left-content .inner-content h4 {
+  .main-banner .left-content .inner-content h4,
+  .main-banner .left-content .inner-content h1 {
     font-size: min(52px, 11.5vw);
   }
   /* Panier : le tableau passe en liste */

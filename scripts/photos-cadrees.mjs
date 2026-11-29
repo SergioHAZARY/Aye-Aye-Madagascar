@@ -171,8 +171,10 @@ async function composer({
   fondu = 0,              // > 0 : photo en exterieur, degrade lisse + fondu de n px
   haut = 1,               // avec fondu : part de la marge placee au-dessus de la photo (le reste en dessous)
 }) {
-  // 'DSC_1793.jpg' : dossier Homme ; 'Femme/Femme_1.jpeg' : relatif a images/
-  const photo = fs.readFileSync(source.includes('/') ? path.join(IMAGES, source) : path.join(SOURCES, source));
+  // 'DSC_1793.jpg' : dossier Homme ; 'Femme/Femme_1.jpeg' : relatif a images/ ;
+  // 'photos-originales/…' : source qui n'est pas servie par le site
+  const photo = fs.readFileSync(source.startsWith('photos-originales/') ? source
+    : source.includes('/') ? path.join(IMAGES, source) : path.join(SOURCES, source));
 
 
   // 1. la photo entiere, a la hauteur voulue
@@ -351,7 +353,7 @@ await composer({
 });
 
 // --- Page A propos -------------------------------------------------------------
-const PILIERS = ['DSC_1795.jpg', 'DSC_1807.jpg', 'Basta Lion.jpeg'];
+const PILIERS = ['DSC_1795.jpg', 'DSC_1807.jpg', 'photos-originales/sources/Basta Lion.jpeg'];
 for (const [i, source] of PILIERS.entries()) {
   await composer({ source, sortie: 'piliers/0' + (i + 1) + '.jpg', largeur: 310, hauteur: 250 });
 }

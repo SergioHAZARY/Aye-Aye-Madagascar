@@ -398,6 +398,9 @@ export const COLLECTIONS = [
     // texte provisoire, a remplacer par celui de la marque
     slug: 'baobab',
     nom: 'Baobab',
+    // packshot du dos : aucune photo portee ne montre le dessin Baobab seul
+    // (IMG_1624, premiere de la galerie, le montre de face) ; demande du proprietaire
+    image: chemin('/assets/images/Packshot/P7.jpeg'),
     texte: "L'arbre majestueux de nos paysages, symbole de force et de longévité. "
       + 'Des racines profondes, comme notre fierté malagasy.',
   },
