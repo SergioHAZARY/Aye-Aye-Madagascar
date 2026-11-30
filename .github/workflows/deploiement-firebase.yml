@@ -53,4 +53,6 @@ jobs:
 
       - name: Secret absent
         if: env.COMPTE_FIREBASE == ''
-        run: echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT_AYE_AYE_MADAGASCAR absent : site construit, non publié sur Firebase."
+        # bloc « | » : un « : » dans une valeur YAML non citee casse tout le fichier
+        run: |
+          echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT_AYE_AYE_MADAGASCAR absent : site construit, non publié sur Firebase."
