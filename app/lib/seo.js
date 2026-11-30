@@ -3,13 +3,15 @@
 // Rien ici ne s'affiche sur le site : ce sont des balises <meta>, <link> et
 // des donnees structurees lues par les moteurs de recherche et les reseaux.
 //
-// ADRESSE_SITE est l'adresse publique du site, sans « / » final. Le jour ou la
-// marque a son propre nom de domaine, il suffit de la changer ici (ou de
-// definir NEXT_PUBLIC_SITE_URL au build).
+// ADRESSE_SITE est l'adresse publique principale du site, sans « / » final :
+// Firebase Hosting (aye-aye-madagascar.web.app, demande du proprietaire). La
+// copie sur GitHub Pages y renvoie aussi (balise canonical) : pour Google, un
+// seul site. Pour un autre nom de domaine, la changer ici (ou definir
+// NEXT_PUBLIC_SITE_URL au build).
 import { BASE } from './chemin';
 
 export const ADRESSE_SITE = (process.env.NEXT_PUBLIC_SITE_URL
-  || 'https://sergiohazary.github.io/Aye-Aye-Madagascar').replace(/\/$/, '');
+  || 'https://aye-aye-madagascar.web.app').replace(/\/$/, '');
 
 const NOM = 'Aye-Aye Madagascar';
 

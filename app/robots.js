@@ -1,6 +1,6 @@
-// robots.txt. Google ne le lit qu'a la racine d'un domaine : sur
-// sergiohazary.github.io/Aye-Aye-Madagascar/ il est ignore, mais il servira
-// tel quel le jour ou le site aura son propre nom de domaine.
+// robots.txt. Google ne le lit qu'a la racine d'un domaine : il sert sur
+// aye-aye-madagascar.web.app (Firebase) ; sur la copie GitHub Pages (sous-
+// dossier), il est ignore.
 import { ADRESSE_SITE } from './lib/seo';
 
 export const dynamic = 'force-static';
